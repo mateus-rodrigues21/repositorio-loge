@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> meu controle inanceiro</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
@@ -15,27 +17,126 @@
     </header>
 
     <main>
+
+        <div class="filtro-mensal">
+            <label for="filtro-mes">periodo financeiro</label>
+            <input type="month" id="filtro-mes">
+
+        </div>
+        
         <section class="resumo">
             <div class="card">
                 <h2>receitas</h2>
-                <p>R$0.00</p>
+                <p id="total-receitas">R$0.00</p>
             </div>
 
             <div class="card">
                 <h2>despesas</h2>
-                <p>0.00</p>
+                <p id="total-despesas">0.00</p>
             </div>
 
             <div class="card">
                 <h2>saldo disponivel</h2>
-                <p>R$0.00</p>
+                <p id="saldo-disponivel">R$0.00</p>
             </div>
 
         </section>
+
+        <!--cadastro de movimentaçoes-->
+
+        <section class="movimentacoes">
+            <h2>adicionar movimentação</h2>
+
+            <form id="form-financeiro">
+                <input type="text" id="descricao" placeholder="descrição" required>
+
+                <input type="number" id="valor" placeholder="valor R$" min="0.01" step="0.01" required>
+
+                <select id="tipo">
+
+                    <option value="receita">Receita</option>
+                    <option value="despesa">Despesa</option>
+
+                </select>
+
+
+                <select id="categoria" required>
+
+                    <option value="">seleciona a categoria</option>
+
+                    <option value="salario">salario</option>
+
+                    <option value="extra">serviço extra</option>
+                    <option value="alimentacao">alimentação</option>
+
+                    <option value="moradia">moradia</option>
+                    <option value="trasporte">trasporte</option>
+
+                    <option value="contas">contas</option>
+                    <option value="saude">saúde</option>
+
+                    <option value="lazer">lazer</option>
+                    <option value="outros">outros</option>
+
+                </select>
+
+                <button type="submit">adicionar</button>
+
+            </form>
+
+        </section>
+
+        <section class="historico">
+
+            <h2>histórico de movimentaçoes</h2>
+
+            <div class="filtros">
+                <button type="button" id="filtro-todas">
+                    todos
+                </button>
+
+                <button type="button" id="filtro-receitas">
+                    receitas
+                </button>
+
+                <button type="button" id="filtro-despesas">
+                    despesas
+                </button>
+            </div>
+
+
+            <ul id="lista-movimentacoes"></ul>
+
+        </section>
+
+        <!--grafico finaceiro-->
+        <div class="graficos">
+        <section class="grafico-financeiro">
+            <h2>resumo financeiro</h2>
+
+            <div class="grafico-container">
+                <canvas id="graficofinanceiro">
+              </canvas>
+            </div>
+
+        </section>
+
+        <section class="grafico-financeiro">
+            <h2>despesas por categoria</h2>
+
+            <div class="grafico-container">
+
+                <canvas id="graficoCategorias"></canvas>
+            </div>
+        </section>
+    
+        </div>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script src="script.js"></script>
-    
+
 </body>
+
 </html>
