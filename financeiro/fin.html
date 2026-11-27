@@ -23,7 +23,7 @@
             <input type="month" id="filtro-mes">
 
         </div>
-        
+
         <section class="resumo">
             <div class="card">
                 <h2>receitas</h2>
@@ -111,29 +111,52 @@
 
         <!--grafico finaceiro-->
         <div class="graficos">
-        <section class="grafico-financeiro">
-            <h2>resumo financeiro</h2>
+            <section class="grafico-financeiro">
+                <h2>resumo financeiro</h2>
 
-            <div class="grafico-container">
-                <canvas id="graficofinanceiro">
-              </canvas>
-            </div>
+                <div class="grafico-container">
+                    <canvas id="graficofinanceiro">
+                    </canvas>
+                </div>
 
-        </section>
+            </section>
 
-        <section class="grafico-financeiro">
-            <h2>despesas por categoria</h2>
+            <section class="grafico-financeiro">
+                <h2>despesas por categoria</h2>
 
-            <div class="grafico-container">
+                <div class="grafico-container">
 
-                <canvas id="graficoCategorias"></canvas>
-            </div>
-        </section>
-    
+                    <canvas id="graficoCategorias"></canvas>
+                </div>
+            </section>
+
         </div>
+
+        <section class="meta-financeira">
+            <h2> meta financeira mensal </h2>
+
+            <label for="valor-meta">Define sua meta</label>
+
+            <input type="number" id="valor-meta"
+            placeholder="digite sua meta">
+
+            <button id="salvar-meta" type="button">salvar meta</button>
+
+            <p id="valor-economizado">R$0,00</p>
+
+            <div class="barra-progresso">
+                <div id="progresso-meta"></div>
+            
+            </div>
+            <p id="porcentagem-meta">0% concluido</p>
+            <p id="status-meta"></p>
+        </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script
+    src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
 
     <script src="script.js"></script>
 
