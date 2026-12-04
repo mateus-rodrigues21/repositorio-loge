@@ -21,6 +21,14 @@ const categoria =
 const filtroMes =
   document.getElementById("filtro-mes");
 
+  //selecionar o mes atual automaticamente
+
+  const dataAtual = new Date();
+  filtroMes.value = 
+  dataAtual.getFullYear() + "-" +
+  String(dataAtual.getMonth() +
+1).padStart(2, "0");
+
 //selecionar os cartões
 const totalReceitas =
   document.getElementById("total-receitas");
@@ -74,6 +82,8 @@ function atualizarResumo() {
 
   atualizarMeta(receitasMes -
     despesasMes);
+
+  atualizarLimite(despesasMes);
 
   if (grafico) {
     atualizarGrafico();
@@ -454,8 +464,42 @@ function atualizarGrafico() {
 
   grafico.update();
 
-}
+  //relatorio financeiro mensal 
 
+  let saldoMes = receitasMes - despesasMes;
+
+  let economia = receitasMes > 0
+    ? (saldoMes / receitasMes) * 100 : 0;
+
+  console.log("Relatorio funcianando",
+    receitasMes, despesasMes);
+
+  document.getElementById("relatorioReceitas").textContent
+    =
+    receitasMes.toLocaleString("pt-br", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+  document.getElementById("relatorioDespesas").
+    textContent =
+    despesasMes.toLocaleString("pt-br", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+  document.getElementById("relatorioSaldo").
+    textContent =
+    saldoMes.toLocaleString("pt-br", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+  document.getElementById("taxaEconomia").
+    textContent =
+    economia.toFixed(1) + "%";
+
+}
 
 //grafico de despesas por categoria 
 const canvasCategoria =
@@ -584,6 +628,9 @@ filtroMes.addEventListener("change",
 
     atualizarGraficoCategorias();
 
+    atualizarHistoricoRelatorio();
+    atualizarPeriodoRelatorio();
+
   });
 
 //meta financeira mensal 
@@ -621,7 +668,7 @@ salvarMeta.addEventListener("click",
     localStorage.setItem("metaFinanceira",
       meta);
 
-      atualizarResumo();
+    atualizarResumo();
 
     alert("meta salva com sucesso!");
   });
@@ -663,24 +710,299 @@ function atualizarMeta(saldo) {
 
   document.getElementById("porcentagem-meta"
 
-   ).textContent = 
-   porcentagem.toFixed(0) + "% concluido";
+  ).textContent =
+    porcentagem.toFixed(0) + "% concluido";
 
-   const restante = Math.max(0, meta - economizado);
+  const restante = Math.max(0, meta - economizado);
 
-   if (economizado >= meta) {
-    document.getElementById("status-meta").textContent = 
-    "parabéns! voce atingiu sua meta!";
+  if (economizado >= meta) {
+    document.getElementById("status-meta").textContent =
+      "parabéns! voce atingiu sua meta!";
 
     document.getElementById("status-meta").style.color = "#22c55e";
-   } else {
+  } else {
 
-    document.getElementById("status-meta").textContent = "faltam " + 
-    formatarDinheiro(restante) + 
-    " para atingir sua meta.";
+    document.getElementById("status-meta").textContent = "faltam " +
+      formatarDinheiro(restante) +
+      " para atingir sua meta.";
 
     document.getElementById("status-meta").style.color = "#38bdf8";
-   }
+  }
 
 }
+
+//limite de gasto mensais
+
+let limiteMensal = Number(
+  localStorage.getItem("limiteMensal")
+) || 0;
+
+const campoLimite =
+  document.getElementById("valor-limite");
+
+campoLimite.value = limiteMensal || "";
+
+document.getElementById("salvar-limite")
+  .addEventListener("click", function () {
+    const valor =
+      Number(campoLimite.value);
+    if (valor <= 0 || !
+      Number.isFinite(valor)) {
+      alert("Digite um limite valido!");
+      return;
+    }
+
+    limiteMensal = valor;
+
+    localStorage.setItem("limiteMensal", limiteMensal);
+    alert("limite salvo com sucesso!");
+
+  });
+
+function atualizarLimite(despesas) {
+  const limite = Number(
+    localStorage.getItem("limiteMensal")
+  ) || 0;
+
+  const porcentagem = limite > 0 ? (despesas / limite) * 100
+    : 0;
+
+  document.getElementById("total-gasto").textContent
+    = "total gasto: " +
+    formatarDinheiro(despesas);
+
+  document.getElementById("progresso-limite").style.width =
+    Math.min(porcentagem, 100) + "%";
+
+  document.getElementById("porcentagem-limite").textContent
+    = porcentagem.toFixed(0) + "%  utilizado";
+
+  const barraLimite =
+    document.getElementById("progresso-limite"
+    );
+  if (porcentagem >= 100) {
+    barraLimite.style.background = "#ef4444";
+  } else if (porcentagem >= 80) {
+    barraLimite.style.background = "#eab308";
+  } else {
+    barraLimite.style.background = "#22c55e";
+  };
+
+  const statusLimite =
+    document.getElementById("status-limite");
+
+    statusLimite.classList.remove("limite-ok",
+      "limite-excedido"
+    );
+
+  const restante = limite - despesas;
+
+  if (limite <= 0) {
+    statusLimite.textContent = "Defina seu limite mensal.";
+
+    statusLimite.style.color = "#38bdf8";
+
+  } else if (restante < 0) {
+    statusLimite.textContent =
+
+      "limite ultrapassado em " +
+
+      formatarDinheiro(Math.abs(restante));
+
+    statusLimite.style.color = "#ef4444";
+
+    statusLimite.classList.remove("limite-0k");
+
+    statusLimite.classList.add("limite-exedido");
+
+  } else {
+    statusLimite.textContent =
+      "Disponivel para gastar: " +
+      formatarDinheiro(restante);
+
+    statusLimite.style.color = "#22c55e";
+
+    statusLimite.classList.remove("limite-exedido");
+
+    statusLimite.classList.add("limite-ok");
+  }
+}
+
+//atualização inicial do relatorio 
+
+atualizarGrafico();
+
+//botão pdf
+
+const botaoExportar =
+  document.getElementById("exportarRelatorio");
+
+botaoExportar.addEventListener("click",
+  function () {
+    atualizarHistoricoRelatorio();
+
+    atualizarPeriodoRelatorio();
+
+    window.print();
+  });
+
+//periodo do relatorio financeiro 
+
+function atualizarPeriodoRelatorio() {
+
+  const mes =
+    document.getElementById("filtro-mes").value;
+
+  if (!mes) return;
+
+  const data = new Date(mes +
+    "-01T12:00:00");
+
+  document.getElementById("periodoRelatorio").
+    textContent =
+    data.toLocaleDateString("pt-br",
+      {
+        month: "long",
+        year: "numeric"
+      });
+}
+
+document.getElementById("filtro-mes")
+  .addEventListener("change",
+    atualizarPeriodoRelatorio);
+
+atualizarPeriodoRelatorio();
+
+function atualizarHistoricoRelatorio() {
+  const tabela =
+    document.getElementById("historicoRelatorio");
+
+  if (!tabela) return;
+
+  tabela.innerHTML = "";
+  const lista = filtrarPorMes();
+
+  lista.forEach(function (mov) {
+    const linha =
+      document.createElement("tr");
+
+    const campos = [
+      mov.data,
+      mov.nome,
+      mov.categoria,
+      formatarDinheiro(mov.quantia)
+    ];
+
+    campos.forEach(function (valor, indice) {
+      const celula =
+        document.createElement("td");
+      celula.textContent = valor ?? "";
+
+      if (indice === 2 || indice === 3) {
+        if (mov.categoria === "receita") {
+          celula.classList.add("receita");
+        } else if (mov.categoria === "despesa") {
+          celula.classList.add("despesa");
+
+        }
+      }
+
+      linha.appendChild(celula);
+    });
+    tabela.appendChild(linha);
+  });
+
+}
+
+atualizarHistoricoRelatorio();
+atualizarPeriodoRelatorio();
+
+filtroMes.dispatchEvent(new Event("change"));
+
+//sistema de backup financeiro 
+
+const expertarBachup = 
+document.getElementById("exportarBackup");
+
+const restauraBackup = 
+document.getElementById("restaurarBackup");
+
+const arquivoBackup = 
+document.getElementById("arquivoBackup");
+
+exportarBackup.addEventListener("click",
+  function () {
+
+    const dados =
+    JSON.stringify(movimentacoes, null, 2);
+    
+    const arquivo = new Blob([dados], {
+      type: "application/json"
+    });
+
+    const link = 
+    document.createElement("a");
+
+    link.href = URL.createObjectURL(arquivo);
+
+    link.download = 
+    "backup-financeiro.json";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+
+  });
+
+  restaurarBackup.addEventListener("click",
+    function () {
+      arquivoBackup.click();
+
+    });
+
+  arquivoBackup.addEventListener("change",
+    function () {
+
+      const arquivo = 
+      arquivoBackup.files[0];
+
+      if (!arquivo) return;
+
+      const leitor = new FileReader();
+
+      leitor.onload = function () {
+        try {
+
+          const dados = 
+          JSON.parse(leitor.result);
+
+          if (!Array.isArray(dados)) {
+     alert("formato de backup inválido!");
+     return
+
+          }
+       
+           const confirmar = confirm(
+            "Deseja substituir as movimentações atuais pelo backup?"
+           );
+           
+           if (!confirmar) return;
+
+           movimentacoes = dados;
+    
+          salvarDados();
+
+          alert("Backup restaurado com sucesso!");
+
+          location.reload();
+
+        }  catch (erro) {
+          alert("Arquivo de backup inválido!");
+        }
+
+      };
+
+        leitor.readAsText(arquivo);
+      });
+
 
