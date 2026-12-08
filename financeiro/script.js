@@ -387,6 +387,19 @@ grafico = new
   Chart(graficoFinanceiro, {
     type: "doughnut",
 
+      plugins: [{
+      id: "espacoLegenda",
+      beforeInit(Chart) {
+        const fitOriginal = 
+        Chart.legend.fit;
+
+       Chart.legend.fit = function(){
+          fitOriginal.call(this);
+          this.width += 30;
+        };
+      }
+    }],
+
     data: {
       labels: ["receitas", "despesas"],
 
@@ -405,9 +418,12 @@ grafico = new
     },
 
     options: {
+responsive: true,
+maintainAspectRatio: false,
+radius: "85%",
       plugins: {
         legend: {
-          position: "bottom",
+          position: "left",
           labels: {
             color: "#ffffff",
             usePointStyle: true,
@@ -510,6 +526,19 @@ const graficoCategoria = new
   Chart(canvasCategoria, {
     type: "doughnut",
 
+    plugins: [{
+      id: "espacoLegenda",
+      beforeInit(Chart) {
+        const fitOriginal = 
+        Chart.legend.fit;
+
+        Chart.legend.fit = function(){
+          fitOriginal.call(this);
+          this.width += 30;
+        };
+      }
+    }],
+
     data: {
       labels: [],
       datasets: [{
@@ -531,6 +560,13 @@ const graficoCategoria = new
     options: {
       responsive: true,
       maintainAspectRatio: false,
+       radius: "85%",
+       layout: {
+        padding:{
+          left: 0,
+          right: 0,
+        }
+       },
 
       plugins: {
 
@@ -552,15 +588,21 @@ const graficoCategoria = new
             return ((value / total) *
               100).toFixed(0) + "%";
 
+              
+
+
           }
         },
+
+        
         legend: {
-          position: "bottom",
+          position: "left",
+
           labels: {
             color: "#ffffff",
             usePointStyle: true,
             pointStyle: "circle",
-            padding: 20,
+            padding: 25,
             font: {
               size: 16,
               weight: "bold"

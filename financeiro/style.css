@@ -292,7 +292,8 @@ main {
 
 .grafico-container {
     width: 100%;
-    max-width: 280px;
+    max-width: 100%px;
+    height: 320px;
     margin: 0 auto;
 
 }
@@ -883,3 +884,4 @@ transition: width 0.5s ease;
 #restaurarBackup:hover {
     background: #1e3a5f;
 }
+
