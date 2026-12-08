@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> meu controle inanceiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>meu controle financeiro</h1>
+        <p>organize seu dinheiro com facilidade</p>
+
+    </header>
+
+    <main>
+
+        <div class="filtro-mensal">
+            <label for="filtro-mes">periodo financeiro</label>
+            <input type="month" id="filtro-mes">
+
+        </div>
+
+        <section class="resumo">
+            <div class="card">
+                <h2>receitas</h2>
+                <p id="total-receitas">R$0.00</p>
+            </div>
+
+            <div class="card">
+                <h2>despesas</h2>
+                <p id="total-despesas">0.00</p>
+            </div>
+
+            <div class="card">
+                <h2>saldo disponivel</h2>
+                <p id="saldo-disponivel">R$0.00</p>
+            </div>
+
+        </section>
+
+        <!--cadastro de movimentaçoes-->
+
+        <section class="movimentacoes">
+            <h2>adicionar movimentação</h2>
+
+            <form id="form-financeiro">
+                <input type="text" id="descricao" placeholder="descrição" required>
+
+                <input type="number" id="valor" placeholder="valor R$" min="0.01" step="0.01" required>
+
+                <select id="tipo">
+
+                    <option value="receita">Receita</option>
+                    <option value="despesa">Despesa</option>
+
+                </select>
+
+
+                <select id="categoria" required>
+
+                    <option value="">seleciona a categoria</option>
+
+                    <option value="salario">salario</option>
+
+                    <option value="extra">serviço extra</option>
+                    <option value="alimentacao">alimentação</option>
+
+                    <option value="moradia">moradia</option>
+                    <option value="trasporte">trasporte</option>
+
+                    <option value="contas">contas</option>
+                    <option value="saude">saúde</option>
+
+                    <option value="lazer">lazer</option>
+                    <option value="outros">outros</option>
+
+                </select>
+
+                <button type="submit">adicionar</button>
+
+            </form>
+
+        </section>
+
+        <section class="historico">
+
+            <h2>histórico de movimentaçoes</h2>
+
+            <div class="filtros">
+                <button type="button" id="filtro-todas">
+                    todos
+                </button>
+
+                <button type="button" id="filtro-receitas">
+                    receitas
+                </button>
+
+                <button type="button" id="filtro-despesas">
+                    despesas
+                </button>
+            </div>
+
+
+            <ul id="lista-movimentacoes"></ul>
+
+        </section>
+
+        <!--grafico finaceiro-->
+        <div class="graficos">
+            <section class="grafico-financeiro">
+                <h2>resumo financeiro</h2>
+
+                <div class="grafico-container">
+                    <canvas id="graficofinanceiro">
+                    </canvas>
+                </div>
+
+            </section>
+
+            <section class="grafico-financeiro">
+                <h2>despesas por categoria</h2>
+
+                <div class="grafico-container">
+
+                    <canvas id="graficoCategorias"></canvas>
+                </div>
+            </section>
+
+        </div>
+
+        <section class="meta-financeira">
+            <h2> meta financeira mensal </h2>
+
+            <label for="valor-meta">Define sua meta</label>
+
+            <input type="number" id="valor-meta" placeholder="digite sua meta">
+
+            <button id="salvar-meta" type="button">salvar meta</button>
+
+            <p id="valor-economizado">R$0,00</p>
+
+            <div class="barra-progresso">
+                <div id="progresso-meta"></div>
+
+            </div>
+            <p id="porcentagem-meta">0% concluido</p>
+            <p id="status-meta"></p>
+        </section>
+
+        <section class="limite-gastos">
+            <h2>limite de gasto mensais</h2>
+
+            <label for="valor-limite">
+                Define seu limite mensal
+            </label>
+
+            <input type="number" id="valor-limite" placeholder="digite seu limete" min="0" step="0.01">
+
+            <button id="salvar-limite" type="button">salvar limite
+            </button>
+
+            <p id="total-gasto">total gasto:R$0.00</p>
+
+            <div class="barra-limite">
+                <div id="progresso-limite"></div>
+            </div>
+
+            <p id="porcentagem-limite">0% utilizado</p>
+
+            <p id="status-limite"></p>
+
+            <section class="relatorio-financeiro">
+                <h2>Relatório Financeiro Mensal</h2>
+                <p id="periodoRelatorio"></p>
+
+                <div class="relatorio-cards">
+
+                    <div class="relatorio-card">
+
+                        <h3>total de receitas</h3>
+                        <p id="relatorioReceitas">R$0.00</p>
+                    </div>
+                    <div class="relatorio-card">
+                        <h3>total de despesas</h3>
+                        <p id="relatorioDespesas"> R$0.00</p>
+                    </div>
+
+                    <div class="relatorio-card">
+                        <h3>total economico</h3>
+                        <p id="taxaEconomia">0%</p>
+                    </div>
+
+                    <div class="relatorio-card">
+                        <h3>saldo restante</h3>
+                        <p id="relatorioSaldo">R$0.00</p>
+                    </div>
+
+                </div>
+
+                <div class="historico-relatorio">
+                    <h3>historico da movimentões</h3>
+
+                    <table class="tabela-relatorio">
+                        <thead>
+                            <tr>
+                                <th>data</th>
+                                <th>descição</th>
+                                <th>categoria</th>
+                                <th>valor</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historicoRelatorio"></tbody>
+                    </table>
+                </div>
+
+                <p id="situacaoFinanceira"></p>
+
+                <button id="exportarRelatorio">
+                    Exportar relatorio em PDF
+                </button>
+            </section>
+
+        </section>
+
+        <section class="backup-financeiro">
+            <h2>Backup de dados</h2>
+            <p>proteja suas informações financeira.</p>
+
+            <div class="botoes-backup">
+                <button type="button" id="exportarBackup">
+                    Exportar backup
+                </button>
+            
+            <button type="button" id="restaurarBackup">
+                restaurar Backup
+            </button>
+            </div>
+            
+            <input type="file" 
+            id="arquivoBackup"
+            accept="json"
+            hidden>
+            
+
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
