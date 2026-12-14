@@ -6,271 +6,838 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> meu controle inanceiro</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
     <header>
-        <h1>meu controle financeiro</h1>
-        <p>organize seu dinheiro com facilidade</p>
+        <h1>Painel empresarial </h1>
+        <p>Acompanhe os resultados do seu negócio</p>
 
     </header>
 
     <aside class="sidebar">
-   <div class="logo-business">
-    <h2>FinTrack</h2>
-    <span>BUSINESS</span>
-   </div>
+        <div class="logo-business">
+            <h2>FinTrack</h2>
+            <span>BUSINESS</span>
+        </div>
 
-   <nav class="menu-lateral">
-    <button class="ativo">
-        Visão geral
-    </button>
+        <nav class="menu-lateral">
+            <button class="ativo" id="btn-dashboard">
+                <i class="fa-solid fa-chart-pie"></i>
+                Visão geral
+            </button>
 
-    <button>Clientes</button>
-    <button>Fornecedores</button>
-    <button>Estoque</button>
-    <button>Vendas</button>
-    <button>Contas a pagar</button>
-    <button>Contas a receber</button>
-    <button>Financeiro</button>
-    <button>Relatorio</button>
-    <button>Configurações</button>
-   </nav>
+            <button id="btn-clientes">
+                <i class="fa-solid fa-users"></i>
+                Clientes
+            </button>
+            <button id="btn-fornecedores">
+                <i class="fa-solid fa-truck"></i>
+                Fornecedores
+            </button>
+            <button id="btn-estoque">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Estoque
+            </button>
+            <button id="btn-vendas">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Vendas
+            </button>
+            <button id="btn-contas-pagar">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                Contas a pagar
+            </button>
+            <button id="btn-contas-receber">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                Contas a receber
+            </button>
+            <button id="btn-financeiro">
+                <i class="fa-solid fa-wallet"></i>
+                Financeiro
+            </button>
+            <button id="btn-relatorio">
+                <i class="fa-solid fa-file-lines"></i>
+                Relatório
+            </button>
+            <button id="btn-configuracoes">
+                <i class="fa-solid fa-gear"></i>
+                Configurações
+            </button>
+        </nav>
     </aside>
 
     <main>
 
-        <div class="filtro-mensal">
-            <label for="filtro-mes">periodo financeiro</label>
-            <input type="month" id="filtro-mes">
+        <div id="pagina-dashboard">
 
-        </div>
+            <div class="filtro-mensal">
+                <label for="filtro-mes">periodo financeiro</label>
+                <input type="month" id="filtro-mes">
 
-        <section class="resumo">
-            <div class="card">
-                <h2>receitas</h2>
-                <p id="total-receitas">R$0.00</p>
             </div>
 
-            <div class="card">
-                <h2>despesas</h2>
-                <p id="total-despesas">0.00</p>
-            </div>
+            <section class="resumo">
+                <div class="card">
+                    <h2>receitas</h2>
+                    <p id="total-receitas">R$0.00</p>
+                </div>
 
-            <div class="card">
-                <h2>saldo disponivel</h2>
-                <p id="saldo-disponivel">R$0.00</p>
-            </div>
+                <div class="card">
+                    <h2>despesas</h2>
+                    <p id="total-despesas">0.00</p>
+                </div>
 
-        </section>
-
-        <!--cadastro de movimentaçoes-->
-
-        <section class="movimentacoes">
-            <h2>adicionar movimentação</h2>
-
-            <form id="form-financeiro">
-                <input type="text" id="descricao" placeholder="descrição" required>
-
-                <input type="number" id="valor" placeholder="valor R$" min="0.01" step="0.01" required>
-
-                <select id="tipo">
-
-                    <option value="receita">Receita</option>
-                    <option value="despesa">Despesa</option>
-
-                </select>
-
-
-                <select id="categoria" required>
-
-                    <option value="">seleciona a categoria</option>
-
-                    <option value="salario">salario</option>
-
-                    <option value="extra">serviço extra</option>
-                    <option value="alimentacao">alimentação</option>
-
-                    <option value="moradia">moradia</option>
-                    <option value="trasporte">trasporte</option>
-
-                    <option value="contas">contas</option>
-                    <option value="saude">saúde</option>
-
-                    <option value="lazer">lazer</option>
-                    <option value="outros">outros</option>
-
-                </select>
-
-                <button type="submit">adicionar</button>
-
-            </form>
-
-        </section>
-
-        <section class="historico">
-
-            <h2>histórico de movimentaçoes</h2>
-
-            <div class="filtros">
-                <button type="button" id="filtro-todas">
-                    todos
-                </button>
-
-                <button type="button" id="filtro-receitas">
-                    receitas
-                </button>
-
-                <button type="button" id="filtro-despesas">
-                    despesas
-                </button>
-            </div>
-
-
-            <ul id="lista-movimentacoes"></ul>
-
-        </section>
-
-        <!--grafico finaceiro-->
-        <div class="graficos">
-            <section class="grafico-financeiro">
-                <h2>resumo financeiro</h2>
-
-                <div class="grafico-container">
-                    <canvas id="graficofinanceiro">
-                    </canvas>
+                <div class="card">
+                    <h2>saldo disponivel</h2>
+                    <p id="saldo-disponivel">R$0.00</p>
                 </div>
 
             </section>
 
-            <section class="grafico-financeiro">
-                <h2>despesas por categoria</h2>
+            <!--cadastro de movimentaçoes-->
 
-                <div class="grafico-container">
+            <section class="movimentacoes">
+                <h2>adicionar movimentação</h2>
 
-                    <canvas id="graficoCategorias"></canvas>
-                </div>
+                <form id="form-financeiro">
+                    <input type="text" id="descricao" placeholder="descrição" required>
+
+                    <input type="number" id="valor" placeholder="valor R$" min="0.01" step="0.01" required>
+
+                    <select id="tipo">
+
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+
+                    </select>
+
+
+                    <select id="categoria" required>
+
+                        <option value="">seleciona a categoria</option>
+
+                        <option value="salario">salario</option>
+
+                        <option value="extra">serviço extra</option>
+                        <option value="alimentacao">alimentação</option>
+
+                        <option value="moradia">moradia</option>
+                        <option value="trasporte">trasporte</option>
+
+                        <option value="contas">contas</option>
+                        <option value="saude">saúde</option>
+
+                        <option value="lazer">lazer</option>
+                        <option value="outros">outros</option>
+
+                    </select>
+
+                    <button type="submit">adicionar movimentação</button>
+
+                </form>
+
             </section>
 
+            <section class="historico">
+                <h2>histórico de movimentaçoes</h2>
+
+                <div class="pesquisa-movimentacao">
+
+                    <span class="icone-pesquisa">🔍</span>
+
+                    <input type="search" id="pesquisa-movimentacao" placeholder="pesquisar movimentação..."
+                        aria-label="pesquisar movimentação">
+                </div>
+
+                <div class="filtros">
+                    <button type="button" id="filtro-todos">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m8 6h13M8 12h13M8 18h13" />
+                            <path d="M3 6h1M3 12h1M3 18k1" />
+                        </svg>
+                        Todos
+                    </button>
+
+                    <button type="button" id="filtro-receitas">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17 7 7 17M7 7v10h10" />
+                        </svg>
+                        Receitas
+                    </button>
+
+                    <button type="button" id="filtro-despesas">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg>
+                        Despesas
+                    </button>
+                </div>
+
+                <p id="contador-resultados"></p>
+
+
+                <ul id="lista-movimentacoes"></ul>
+
+                <div class="paginacao" id="paginacao"></div>
+                <p id="infoPaginacao"></p>
+
+            </section>
+
+            <!--grafico finaceiro-->
+            <div class="graficos">
+                <section class="grafico-financeiro">
+                    <h2>resumo financeiro</h2>
+
+                    <div class="grafico-container">
+                        <canvas id="graficofinanceiro">
+                        </canvas>
+                    </div>
+
+                </section>
+
+                <section class="grafico-financeiro">
+                    <h2>despesas por categoria</h2>
+
+                    <div class="grafico-container">
+
+                        <canvas id="graficoCategorias"></canvas>
+                    </div>
+                </section>
+
+            </div>
+
+            <section class="meta-financeira">
+                <h2> meta financeira mensal </h2>
+
+                <label for="valor-meta">Define sua meta</label>
+
+                <input type="number" id="valor-meta" placeholder="digite sua meta">
+
+                <button id="salvar-meta" type="button">salvar meta</button>
+
+                <p id="valor-economizado">R$0,00</p>
+
+                <div class="barra-progresso">
+                    <div id="progresso-meta"></div>
+
+                </div>
+                <p id="porcentagem-meta">0% concluido</p>
+                <p id="status-meta"></p>
+            </section>
+
+            <section class="limite-gastos">
+                <h2>limite de gasto mensais</h2>
+
+                <label for="valor-limite">
+                    Define seu limite mensal
+                </label>
+
+                <input type="number" id="valor-limite" placeholder="digite seu limete" min="0" step="0.01">
+
+                <button id="salvar-limite" type="button">salvar limite
+                </button>
+
+                <p id="total-gasto">total gasto:R$0.00</p>
+
+                <div class="barra-limite">
+                    <div id="progresso-limite"></div>
+                </div>
+
+                <p id="porcentagem-limite">0% utilizado</p>
+
+                <p id="status-limite"></p>
+
+                <section class="relatorio-financeiro">
+                    <h2>Relatório Financeiro Mensal</h2>
+                    <p id="periodoRelatorio"></p>
+
+                    <div class="relatorio-cards">
+
+                        <div class="relatorio-card">
+
+                            <h3>total de receitas</h3>
+                            <p id="relatorioReceitas">R$0.00</p>
+                        </div>
+                        <div class="relatorio-card">
+                            <h3>total de despesas</h3>
+                            <p id="relatorioDespesas"> R$0.00</p>
+                        </div>
+
+                        <div class="relatorio-card">
+                            <h3>total economico</h3>
+                            <p id="taxaEconomia">0%</p>
+                        </div>
+
+                        <div class="relatorio-card">
+                            <h3>saldo restante</h3>
+                            <p id="relatorioSaldo">R$0.00</p>
+                        </div>
+
+                    </div>
+
+                    <div class="historico-relatorio">
+                        <h3>historico da movimentões</h3>
+
+                        <table class="tabela-relatorio">
+                            <thead>
+                                <tr>
+                                    <th>data</th>
+                                    <th>descição</th>
+                                    <th>categoria</th>
+                                    <th>valor</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historicoRelatorio"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="situacaoFinanceira"></p>
+
+                    <button id="exportarRelatorio">
+                        Exportar relatorio em PDF
+                    </button>
+                </section>
+
+            </section>
+
+            <section class="backup-financeiro">
+                <h2>Backup de dados</h2>
+                <p>proteja suas informações financeira.</p>
+
+                <div class="botoes-backup">
+                    <button type="button" id="exportarBackup">
+                        Exportar backup
+                    </button>
+
+                    <button type="button" id="restaurarBackup">
+                        restaurar Backup
+                    </button>
+                </div>
+
+                <input type="file" id="arquivoBackup" accept="json" hidden>
+
+
+            </section>
         </div>
+        <section id="pagina-clientes" hidden>
+            <h1>Clientes</h1>
+            <p>gerencia seus clientes</p>
 
-        <section class="meta-financeira">
-            <h2> meta financeira mensal </h2>
+            <div class="resumo-clientes">
 
-            <label for="valor-meta">Define sua meta</label>
+                <div class="contador-clientes">
 
-            <input type="number" id="valor-meta" placeholder="digite sua meta">
+                    <div>
+                        <p>Total de clientes</p>
 
-            <button id="salvar-meta" type="button">salvar meta</button>
+                        <h2 id="total-clientes">0</h2>
 
-            <p id="valor-economizado">R$0,00</p>
-
-            <div class="barra-progresso">
-                <div id="progresso-meta"></div>
-
-            </div>
-            <p id="porcentagem-meta">0% concluido</p>
-            <p id="status-meta"></p>
-        </section>
-
-        <section class="limite-gastos">
-            <h2>limite de gasto mensais</h2>
-
-            <label for="valor-limite">
-                Define seu limite mensal
-            </label>
-
-            <input type="number" id="valor-limite" placeholder="digite seu limete" min="0" step="0.01">
-
-            <button id="salvar-limite" type="button">salvar limite
-            </button>
-
-            <p id="total-gasto">total gasto:R$0.00</p>
-
-            <div class="barra-limite">
-                <div id="progresso-limite"></div>
-            </div>
-
-            <p id="porcentagem-limite">0% utilizado</p>
-
-            <p id="status-limite"></p>
-
-            <section class="relatorio-financeiro">
-                <h2>Relatório Financeiro Mensal</h2>
-                <p id="periodoRelatorio"></p>
-
-                <div class="relatorio-cards">
-
-                    <div class="relatorio-card">
-
-                        <h3>total de receitas</h3>
-                        <p id="relatorioReceitas">R$0.00</p>
-                    </div>
-                    <div class="relatorio-card">
-                        <h3>total de despesas</h3>
-                        <p id="relatorioDespesas"> R$0.00</p>
+                        <span>Clientes cadastrados</span>
                     </div>
 
-                    <div class="relatorio-card">
-                        <h3>total economico</h3>
-                        <p id="taxaEconomia">0%</p>
-                    </div>
+                    <div class="icone-clientes">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 
-                    <div class="relatorio-card">
-                        <h3>saldo restante</h3>
-                        <p id="relatorioSaldo">R$0.00</p>
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2" />
+                            <path d="M17 3a4 4 0 0 1 0 8" />
+                            <path d="M22 21v-2a7 7 0 0 0-4-6" />
+
+                        </svg>
                     </div>
 
                 </div>
 
-                <div class="historico-relatorio">
-                    <h3>historico da movimentões</h3>
+            </div>
 
-                    <table class="tabela-relatorio">
+            <div class="card-clientes">
+
+                <h2>Novo cliente</h2>
+
+                <form id="form-clientes">
+
+                    <div class="campos-clientes">
+
+                        <div class="campo-cliente">
+                            <label for="nome-cliente">Nome completo</label>
+                            <input type="text" id="nome-cliente" placeholder="Nome do cliente" required>
+                        </div>
+
+                        <div class="campo-cliente">
+                            <label for="documento-cliente">CPF ou CNPJ</label>
+                            <input type="text" id="documento-cliente" placeholder="CPF ou CNPJ">
+                        </div>
+
+                        <div class="campo-cliente">
+                            <label for="telefone-cliente">Telefone / WhatsApp</label>
+                            <input type="tel" id="telefone-cliente" placeholder="(00) 00000-0000">
+                        </div>
+
+                        <div class="campo-cliente">
+                            <label for="email-cliente">E-mail</label>
+                            <input type="email" id="email-cliente" placeholder="cliente@email.com">
+                        </div>
+
+                        <div class="campo-cliente">
+                            <label for="endereco-cliente">Endereço</label>
+                            <input type="text" id="endereco-cliente" placeholder="Endereço do cliente">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="cadastrar-cliente">
+                        + Cadastrar cliente
+                    </button>
+
+                </form>
+
+                <div class="lista-clientes">
+
+                    <h2>Clientes cadastrados</h2>
+
+                    <input type="search" id="pesquisar-cliente" placeholder="Pesquisar cliente...">
+
+                    <div class="tabela-clientes">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>CPF / CNPJ</th>
+                                    <th>Telefone</th>
+                                    <th>E-mail</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-clientes">
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Página de fornecedores -->
+
+        <section id="pagina-fornecedores" hidden>
+
+            <h1>Fornecedores</h1>
+
+            <p>Gerencie seus fornecedores</p>
+
+            <div class="resumo-fornecedores">
+
+                <div class="total-fornecedores">
+
+                    <div>
+                        <h3>Total de fornecedores</h3>
+
+                        <h2 id="total-fornecedores">0</h2>
+
+                        <p>Fornecedores cadastrados</p>
+                    </div>
+
+                    <div class="icone-fornecedor">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-fornecedores">
+
+                <h2>Novo fornecedor</h2>
+
+                <form id="form-fornecedores">
+
+                    <div class="campos-fornecedores">
+
+                        <div>
+                            <label>Nome da empresa</label>
+                            <input type="text" id="nome-fornecedor" placeholder="Nome da empresa" required>
+                        </div>
+
+
+                        <div>
+                            <label>CPF ou CNPJ</label>
+                            <input type="text" id="documento-fornecedor" placeholder="CPF ou CNPJ">
+                        </div>
+
+                        <div>
+                            <label>Telefone / WhatsApp</label>
+                            <input type="tel" id="telefone-fornecedor" placeholder="(00) 00000-0000">
+                        </div>
+
+                        <div>
+                            <label>E-mail</label>
+                            <input type="email" id="email-fornecedor" placeholder="empresa@email.com">
+                        </div>
+
+                        <div>
+                            <label>Responsável</label>
+                            <input type="text" id="responsavel-fornecedor" placeholder="Nome do responsável">
+                        </div>
+
+                        <div>
+                            <label>Produto ou serviço</label>
+                            <input type="text" id="produto-fornecedor" placeholder="Produto ou serviço fornecido">
+                        </div>
+
+                        <div class="endereco-fornecedor">
+                            <label>Endereço</label>
+                            <input type="text" id="endereco-fornecedor" placeholder="Endereço da empresa">
+                        </div>
+
+                    </div>
+
+                    <div class="acoes-form-fornecedores">
+
+                        <button type="submit" id="cadastrar-fornecedor">
+                            + Cadastrar fornecedor
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="card-fornecedores">
+
+                <h2>Fornecedores cadastrados</h2>
+
+                <input type="text" id="pesquisar-fornecedor" placeholder="Pesquisar fornecedor">
+
+                <div class="tabela-fornecedores">
+                    <table>
                         <thead>
                             <tr>
-                                <th>data</th>
-                                <th>descição</th>
-                                <th>categoria</th>
-                                <th>valor</th>
+                                <th>Empresa</th>
+                                <th>CPF / CNPJ</th>
+                                <th>Telefone</th>
+                                <th>Produto / Serviço</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
 
-                        <tbody id="historicoRelatorio"></tbody>
+                        <tbody id="lista-fornecedores">
+                        </tbody>
                     </table>
                 </div>
 
-                <p id="situacaoFinanceira"></p>
-
-                <button id="exportarRelatorio">
-                    Exportar relatorio em PDF
-                </button>
-            </section>
-
-        </section>
-
-        <section class="backup-financeiro">
-            <h2>Backup de dados</h2>
-            <p>proteja suas informações financeira.</p>
-
-            <div class="botoes-backup">
-                <button type="button" id="exportarBackup">
-                    Exportar backup
-                </button>
-            
-            <button type="button" id="restaurarBackup">
-                restaurar Backup
-            </button>
             </div>
-            
-            <input type="file" 
-            id="arquivoBackup"
-            accept="json"
-            hidden>
-            
 
         </section>
+
+        <section id="pagina-estoque" hidden>
+
+            <h1>Controle de estoque</h1>
+            <p>Gerenciamento de produtos e mercadorias</p>
+
+            <div class="estoque-valor">
+
+                <h3>Valor total em estoque</h3>
+
+                <h2 id="valor-total-estoque">R$ 0,00</h2>
+
+                <p>Patrimônio em mercadorias</p>
+
+            </div>
+
+            <div class="estoque-resumo">
+
+                <div class="estoque-card">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <h3>Produtos</h3>
+                    <h2 id="total-produtos">0</h2>
+                </div>
+
+                <div class="estoque-card">
+                    <i class="fa-solid fa-arrow-down"></i>
+                    <h3>Entradas</h3>
+                    <h2 id="total-entradas">0</h2>
+                </div>
+
+                <div class="estoque-card">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    <h3>Saídas</h3>
+                    <h2 id="total-saidas">0</h2>
+                </div>
+
+                <div class="estoque-card">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <h3>Valor de venda</h3>
+                    <h2 id="total-venda-estoque">R$ 0,00</h2>
+                </div>
+
+                <div class="estoque-card">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>Lucro estimado</h3>
+                    <h2 id="lucro-estoque">R$ 0,00</h2>
+                </div>
+
+                <div class="estoque-card">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Estoque baixo</h3>
+                    <h2 id="total-estoque-baixo">0</h2>
+                </div>
+
+            </div>
+
+            <div class="alerta-estoque" id="alerta-estoque" hidden>
+
+                <h3>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Atenção ao estoque
+                </h3>
+
+                <p>Produtos que precisam de reposição:</p>
+
+                <ul id="lista-alerta-estoque"></ul>
+
+            </div>
+
+            <div class="estoque-grafico">
+
+                <h2>Movimentação de estoque</h2>
+
+                <p>Entradas e saídas durante a semana</p>
+
+                <div class="estoque-grafico-area">
+                    <canvas id="grafico-estoque"></canvas>
+                </div>
+
+            </div>
+
+            <div class="estoque-lista">
+
+                <div class="estoque-cabecalho">
+
+                    <div>
+                        <h2>Produtos cadastrados</h2>
+                        <p>Gerencie suas mercadorias</p>
+                    </div>
+
+                    <div class="estoque-botoes">
+
+                        <button id="btn-exportar-estoque">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            Exportar PDF
+                        </button>
+
+                        <button id="btn-novo-produto">
+                            <i class="fa-solid fa-plus"></i>
+                            Novo produto
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <input type="search" id="pesquisar-produto" placeholder="Pesquisar produto...">
+
+
+                <div class="estoque-tabela-area">
+
+                    <table class="estoque-tabela">
+
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Qtd.</th>
+                                <th>Custo</th>
+                                <th>Venda</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-produtos">
+                            <tr>
+                                <td colspan="7">
+                                    Nenhum produto cadastrado
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <dialog id="modal-produto">
+
+                <h2>Cadastrar produto</h2>
+
+                <p>Preencha os dados da mercadoria.</p>
+
+                <form id="form-produto">
+
+                    <label for="nome-produto">Nome do produto</label>
+                    <input type="text" id="nome-produto" required>
+
+                    <label for="categoria-produto">Categoria</label>
+                    <input type="text" id="categoria-produto" required>
+
+                    <label for="quantidade-produto">Quantidade inicial</label>
+                    <input type="number" id="quantidade-produto" min="0" required>
+
+                    <label for="custo-produto">Preço de custo</label>
+                    <input type="number" id="custo-produto" step="0.01" min="0" required>
+
+                    <label for="minimo-produto">Estoque mínimo</label>
+
+                    <input type="number" id="minimo-produto" min="0" step="1" value="5" required>
+
+                    <label for="venda-produto">Preço de venda</label>
+                    <input type="number" id="venda-produto" step="0.01" min="0" required>
+
+                    <div class="produto-botoes">
+
+                        <button type="button" id="cancelar-produto">
+                            Cancelar
+                        </button>
+
+                        <button type="submit">
+                            Salvar produto
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+            <div class="historico-estoque">
+
+                <h2>Histórico de movimentações</h2>
+
+                <p>Acompanhe as entradas e saídas de mercadorias</p>
+
+                <div class="filtros-historico-estoque">
+
+                    <input type="text" id="pesquisar-movimentacao-estoque" placeholder="Pesquisar produto...">
+
+                    <select id="filtro-movimentacao-estoque">
+                        <option value="todos">Todos</option>
+                        <option value="entrada">Entradas</option>
+                        <option value="saida">Saídas</option>
+                    </select>
+
+                </div>
+
+                <div class="tabela-historico-estoque">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-movimentacoes-estoque">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="pagina-vendas" hidden>
+
+    <h2>Vendas</h2>
+    <p>Gerencie suas vendas e serviços</p>
+
+    <div class="card-vendas">
+
+        <h3>Nova venda</h3>
+
+        <form id="form-vendas">
+
+            <label>Cliente</label>
+            <select id="cliente-venda" required>
+                <option value="">Selecione o cliente</option>
+            </select>
+
+            <label>Produto</label>
+            <select id="produto-venda" required>
+                <option value="">Selecione o produto</option>
+            </select>
+
+            <label>Quantidade</label>
+            <input type="number" id="quantidade-venda" min="1" value="1" required>
+
+            <label>Preço unitário</label>
+            <input type="number" id="preco-venda" min="0" step="0.01" required>
+
+            <label>Forma de pagamento</label>
+            <select id="pagamento-venda">
+                <option>Pix</option>
+                <option>Dinheiro</option>
+                <option>Cartão de crédito</option>
+                <option>Cartão de débito</option>
+                <option>A prazo</option>
+            </select>
+
+            <h3>Total: <span id="total-venda">R$ 0,00</span></h3>
+
+            <button type="submit">
+                Registrar venda
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card-vendas">
+
+    <h3>Histórico de vendas</h3>
+    <p>Acompanhe suas vendas realizadas</p>
+
+    <div class="tabela-vendas">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Valor unitário</th>
+                    <th>Total</th>
+                    <th>Pagamento</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-vendas">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</section>
+
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
